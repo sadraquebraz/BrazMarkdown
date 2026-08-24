@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>BrazMarkdown</AssemblyName>
+    <RootNamespace>BrazMarkdown</RootNamespace>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <AssemblyTitle>BRAZ MARKDOWN</AssemblyTitle>
+    <Product>BRAZ MARKDOWN</Product>
+    <Company>Braz</Company>
+    <Version>1.0.4</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="Markdig" Version="1.3.2" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4129.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\MarkdownDarcula.xshd" />
+    <EmbeddedResource Include="Resources\MarkdownLight.xshd" />
+  </ItemGroup>
+
+</Project>

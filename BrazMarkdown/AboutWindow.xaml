@@ -1,0 +1,28 @@
+<Window x:Class="BrazMarkdown.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sobre o BRAZ MARKDOWN"
+        Height="280" Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="BRAZ MARKDOWN" FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock Grid.Row="1" x:Name="VersionText" Text="Versão 1.0.0" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="2" x:Name="DateText" Text="Data: -" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="3" Text="Desenvolvido por Sadraque Braz - Engenheiro de Software" Margin="0,12,0,4" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="4" Text="Brasil - Paraná/2026" Margin="0,0,0,4"/>
+
+        <Button Grid.Row="6" Content="OK" Width="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True" Click="Ok_Click"/>
+    </Grid>
+</Window>

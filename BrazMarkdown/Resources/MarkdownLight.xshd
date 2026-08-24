@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="MarkdownLight" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Heading" foreground="#0033B3" fontWeight="bold" />
+  <Color name="Quote" foreground="#8C8C8C" fontStyle="italic" />
+  <Color name="Hr" foreground="#8C8C8C" fontWeight="bold" />
+  <Color name="ListMarker" foreground="#9C4E00" fontWeight="bold" />
+  <Color name="CodeBlock" foreground="#067D17" />
+  <Color name="InlineCode" foreground="#067D17" />
+  <Color name="Bold" foreground="#9C4E00" fontWeight="bold" />
+  <Color name="Italic" foreground="#1F1F1F" fontStyle="italic" />
+  <Color name="Link" foreground="#4285F4" />
+
+  <RuleSet>
+    <Rule color="Heading">^\#{1,6}\s.*$</Rule>
+    <Rule color="Quote">^&gt;.*$</Rule>
+    <Rule color="Hr">^(-{3,}|\*{3,}|_{3,})\s*$</Rule>
+    <Rule color="ListMarker">^\s*([-*+]|\d+\.)\s</Rule>
+
+    <Span color="CodeBlock" multiline="true">
+      <Begin>^```</Begin>
+      <End>^```</End>
+    </Span>
+
+    <Span color="InlineCode">
+      <Begin>`</Begin>
+      <End>`</End>
+    </Span>
+
+    <Rule color="Bold">\*\*[^*\n]+\*\*|__[^_\n]+__</Rule>
+    <Rule color="Italic">(?&lt;!\*)\*[^*\n]+\*(?!\*)|(?&lt;!_)_[^_\n]+_(?!_)</Rule>
+    <Rule color="Link">!?\[[^\]\n]*\]\([^)\n]*\)</Rule>
+  </RuleSet>
+</SyntaxDefinition>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="BRAZ MARKDOWN"
+            Manufacturer="Braz"
+            Version="1.0.6"
+            UpgradeCode="14b077f8-a7cd-4efa-8da6-e909230c9290"
+            Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="Uma versao mais recente do BRAZ MARKDOWN ja esta instalada." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="App.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="BRAZ MARKDOWN">
+        <Component Id="MainExecutable" Guid="2bdc049c-4f6e-4b90-aaf5-eead78e4d865">
+          <File Id="BrazMarkdownExe" Source="$(var.PublishDir)\BrazMarkdown.exe" KeyPath="yes" />
+        </Component>
+
+        <Component Id="MarkdownFileIconResource" Guid="3cebcd44-b6c8-4c8a-8c8c-16c7ea680191">
+          <File Id="MarkdownFileIcon" Source="MarkdownFile.ico" KeyPath="yes" />
+        </Component>
+
+        <Component Id="FileAssociation" Guid="8f1a5c9e-7b6f-4d3a-9c2e-1f4b6a8d5c3e">
+          <RegistryValue Root="HKCU" Key="Software\Classes\Applications\BrazMarkdown.exe\shell\open\command"
+                         Value="&quot;[INSTALLFOLDER]BrazMarkdown.exe&quot; &quot;%1&quot;" Type="string" KeyPath="yes" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\Applications\BrazMarkdown.exe\FriendlyAppName" Value="BRAZ MARKDOWN" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\.md\OpenWithList\BrazMarkdown.exe" Value="" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\.markdown\OpenWithList\BrazMarkdown.exe" Value="" Type="string" />
+
+          <!-- ProgId próprio, usado tanto pelo menu "Abrir com" quanto pela tela de Apps padrão do Windows -->
+          <RegistryValue Root="HKCU" Key="Software\Classes\BrazMarkdown.md" Value="Documento Markdown" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\BrazMarkdown.md\DefaultIcon" Value="[INSTALLFOLDER]MarkdownFile.ico" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\BrazMarkdown.md\shell\open\command"
+                         Value="&quot;[INSTALLFOLDER]BrazMarkdown.exe&quot; &quot;%1&quot;" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\.md\OpenWithProgids" Name="BrazMarkdown.md" Value="" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\Classes\.markdown\OpenWithProgids" Name="BrazMarkdown.md" Value="" Type="string" />
+
+          <!-- Registro em "Aplicativos padrão" do Windows (Configurações > Aplicativos > Aplicativos padrão) -->
+          <RegistryValue Root="HKCU" Key="Software\RegisteredApplications" Name="BRAZ MARKDOWN"
+                         Value="Software\BrazMarkdown\Capabilities" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\BrazMarkdown\Capabilities" Name="ApplicationName" Value="BRAZ MARKDOWN" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\BrazMarkdown\Capabilities" Name="ApplicationDescription" Value="Editor e visualizador de arquivos Markdown" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\BrazMarkdown\Capabilities\FileAssociations" Name=".md" Value="BrazMarkdown.md" Type="string" />
+          <RegistryValue Root="HKCU" Key="Software\BrazMarkdown\Capabilities\FileAssociations" Name=".markdown" Value="BrazMarkdown.md" Type="string" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="BRAZ MARKDOWN">
+        <Component Id="ApplicationShortcut" Guid="3a6b8c1d-5e2f-4a9b-8c7d-6e1f2a3b4c5d">
+          <Shortcut Id="StartMenuShortcut"
+                    Name="BRAZ MARKDOWN"
+                    Target="[INSTALLFOLDER]BrazMarkdown.exe"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="AppIcon.ico" />
+          <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="Software\Braz\BrazMarkdown" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="5d4c3b2a-1e9f-4a8b-9c7d-2e1f6a3b4c5d">
+        <Shortcut Id="DesktopShortcutLnk"
+                  Name="BRAZ MARKDOWN"
+                  Target="[INSTALLFOLDER]BrazMarkdown.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\Braz\BrazMarkdown" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="BRAZ MARKDOWN" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="MarkdownFileIconResource" />
+      <ComponentRef Id="FileAssociation" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+  </Package>
+</Wix>

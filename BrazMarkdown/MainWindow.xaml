@@ -1,0 +1,107 @@
+<Window x:Class="BrazMarkdown.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        xmlns:local="clr-namespace:BrazMarkdown"
+        mc:Ignorable="d"
+        Title="BRAZ MARKDOWN" Height="720" Width="1180" WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <DockPanel LastChildFill="True">
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Arquivo">
+                <MenuItem Header="_Novo" Click="Novo_Click" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="_Abrir..." Click="Abrir_Click" InputGestureText="Ctrl+O"/>
+                <Separator/>
+                <MenuItem Header="_Salvar" Click="Salvar_Click" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="Salvar _Como..." Click="SalvarComo_Click" InputGestureText="Ctrl+Shift+S"/>
+                <Separator/>
+                <MenuItem Header="Sai_r" Click="Sair_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Exibir">
+                <MenuItem Header="Editor e Visualização" Click="ViewSplit_Click" x:Name="MenuViewSplit" IsCheckable="True" IsChecked="True"/>
+                <MenuItem Header="Somente Editor" Click="ViewEditorOnly_Click" x:Name="MenuViewEditor" IsCheckable="True"/>
+                <MenuItem Header="Somente Visualização" Click="ViewPreviewOnly_Click" x:Name="MenuViewPreview" IsCheckable="True"/>
+                <Separator/>
+                <MenuItem Header="Tema _Claro" Click="ThemeLight_Click" x:Name="MenuThemeLight" IsCheckable="True"/>
+                <MenuItem Header="Tema _Escuro (Darcula)" Click="ThemeDark_Click" x:Name="MenuThemeDark" IsCheckable="True"/>
+            </MenuItem>
+            <MenuItem Header="_Janela" x:Name="MenuJanela" SubmenuOpened="MenuJanela_SubmenuOpened">
+                <MenuItem Header="_Nova Janela" Click="NovaJanela_Click" InputGestureText="Ctrl+Shift+N"/>
+                <MenuItem Header="Abrir em Nova _Janela..." Click="AbrirNovaJanela_Click" InputGestureText="Ctrl+Shift+O"/>
+                <Separator/>
+            </MenuItem>
+            <MenuItem Header="A_juda">
+                <MenuItem Header="_Sobre BRAZ MARKDOWN..." Click="Sobre_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button ToolTip="Novo (Ctrl+N)" Click="Novo_Click">
+                    <TextBlock Text="Novo"/>
+                </Button>
+                <Button ToolTip="Abrir (Ctrl+O)" Click="Abrir_Click">
+                    <TextBlock Text="Abrir"/>
+                </Button>
+                <Button ToolTip="Salvar (Ctrl+S)" Click="Salvar_Click">
+                    <TextBlock Text="Salvar"/>
+                </Button>
+                <Separator/>
+                <TextBlock Text="Digite &quot;/&quot; no editor para inserir elementos de markdown" VerticalAlignment="Center" Foreground="Gray" Margin="8,0" FontStyle="Italic"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Pronto"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid x:Name="ContentGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="EditorColumn" Width="1*"/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition x:Name="PreviewColumn" Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <avalonEdit:TextEditor x:Name="Editor"
+                                       FontFamily="Consolas"
+                                       FontSize="14"
+                                       ShowLineNumbers="True"
+                                       WordWrap="True"
+                                       Padding="8"/>
+
+                <Popup x:Name="SlashPopup" StaysOpen="True" AllowsTransparency="True" Placement="Relative">
+                    <Border Background="#2B2B2B" BorderBrush="#555555" BorderThickness="1" CornerRadius="4">
+                        <StackPanel>
+                            <ListBox x:Name="SlashListBox"
+                                     Width="280" MaxHeight="280"
+                                     Background="Transparent" BorderThickness="0"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     PreviewMouseLeftButtonUp="SlashListBox_PreviewMouseLeftButtonUp">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="8,5">
+                                            <TextBlock Text="{Binding Label}" Foreground="White" FontWeight="SemiBold" FontSize="13"/>
+                                            <TextBlock Text="{Binding Description}" Foreground="#AAAAAA" FontSize="11"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock x:Name="SlashEmptyText" Text="Nenhum resultado" Foreground="#AAAAAA"
+                                       Margin="8,6" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </Popup>
+            </Grid>
+
+            <GridSplitter x:Name="Splitter" Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="#DDDDDD"/>
+
+            <wv2:WebView2 x:Name="PreviewWebView" Grid.Column="2"/>
+        </Grid>
+    </DockPanel>
+</Window>
